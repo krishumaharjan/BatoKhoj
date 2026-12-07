@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BatoKhoj — Discover Hidden Places &amp; Plan Trips Across Nepal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="BatoKhoj Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34">
+            <rect width="36" height="36" rx="10" fill="#B91C1C" />
+            <path d="M6 26 L14 13 L20 21 L24 16 L30 26 Z" fill="#FFF7ED" />
+            <circle cx="25" cy="10" r="3" fill="#FBBF24" />
+          </svg>
+        </span>
+        <span>
+          <strong>BatoKhoj</strong>
+          <small>बाटोखोज · Explore Nepal</small>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary Views">
+        <button class="nav-btn active" data-view="explore">Explore</button>
+        <button class="nav-btn" data-view="favourites">
+          Favourites <span class="badge" id="favCountBadge">0</span>
+        </button>
+        <button class="nav-btn" data-view="planner">
+          Trip Planner <span class="badge" id="tripStopsBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Hidden Gems · Local Attractions · Trip Planner</p>
+          <h1>Find your path across <span>Nepal</span>.</h1>
+          <p class="hero-copy">
+            Discover lesser-known mountain ridges, heritage towns, alpine lakes, and cultural
+            attractions across all 7 provinces. Save favourites and build a day-by-day itinerary.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="surpriseBtn">Discover a Hidden Gem</button>
+            <button class="btn btn-ghost" id="jumpPlannerBtn">Open Trip Planner</button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong id="statPlaces">12</strong>
+              <span>Curated Destinations</span>
+            </div>
+            <div>
+              <strong>7</strong>
+              <span>Provinces Covered</span>
+            </div>
+            <div>
+              <strong id="statHidden">7</strong>
+              <span>Hidden Gems</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-spotlight" id="heroSpotlight" aria-label="Featured Destination">
+          <!-- Populated dynamically by app.js -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 1: EXPLORE -->
+    <section class="view-section active" id="view-explore">
+      <div class="container">
+        <div class="controls-card">
+          <div class="search-row">
+            <div class="search-box">
+              <label for="searchInput" class="sr-only">Search destinations</label>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search places, districts, trails, or highlights (e.g. Dolpa, tea, lakes)..."
+              />
+            </div>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="hiddenOnlyToggle" />
+              <span>Hidden Gems Only</span>
+            </label>
+
+            <select id="sortSelect" aria-label="Sort destinations">
+              <option value="featured">Sort: Featured</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="budget-asc">Sort: Budget Friendly</option>
+              <option value="name">Sort: Name (A–Z)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Category:</span>
+            <div class="chip-row" id="categoryChips"></div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Province:</span>
+            <div class="chip-row" id="provinceChips"></div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p id="resultsSummary">Showing all destinations</p>
+          <button class="link-btn" id="resetFiltersBtn">Reset filters</button>
+        </div>
+
+        <div class="places-grid" id="placesGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FAVOURITES -->
+    <section class="view-section" id="view-favourites">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Saved Favourites</h2>
+            <p>Your bookmarked places across Nepal (saved automatically in this browser).</p>
+          </div>
+          <button class="btn btn-outline" id="clearFavsBtn">Clear All Favourites</button>
+        </div>
+        <div class="places-grid" id="favouritesGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TRIP PLANNER -->
+    <section class="view-section" id="view-planner">
+      <div class="container planner-layout">
+        <div class="planner-main">
+          <div class="section-head">
+            <div>
+              <h2>Nepal Trip Planner</h2>
+              <p>Organise your stops by day, estimate NPR budget, and prepare a packing checklist.</p>
+            </div>
+            <div class="planner-head-actions">
+              <button class="btn btn-outline" id="copyPlanBtn">Copy Itinerary</button>
+              <button class="btn btn-primary" id="printPlanBtn">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <form class="trip-meta-card" id="tripMetaForm">
+            <div class="field">
+              <label for="tripTitleInput">Trip Name</label>
+              <input type="text" id="tripTitleInput" placeholder="e.g. Autumn Himalayan Escape" />
+            </div>
+            <div class="field">
+              <label for="tripStartInput">Start Date</label>
+              <input type="date" id="tripStartInput" />
+            </div>
+            <div class="field">
+              <label for="tripDaysInput">Total Days</label>
+              <input type="number" id="tripDaysInput" min="1" max="30" />
+            </div>
+            <div class="field">
+              <label for="tripTravellersInput">Travellers</label>
+              <input type="number" id="tripTravellersInput" min="1" max="20" />
+            </div>
+            <div class="field">
+              <label for="tripStyleSelect">Travel Style</label>
+              <select id="tripStyleSelect">
+                <option value="0.85">Budget Backpacker</option>
+                <option value="1">Standard Comfort</option>
+                <option value="1.45">Boutique / Guided</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="add-stop-bar">
+            <select id="quickAddPlaceSelect" aria-label="Choose destination to add">
+              <option value="">+ Choose a destination to add to your trip...</option>
+            </select>
+            <select id="quickAddDaySelect" aria-label="Choose trip day"></select>
+            <button class="btn btn-primary" id="quickAddStopBtn" type="button">Add Stop</button>
+          </div>
+
+          <div class="itinerary-list" id="itineraryList"></div>
+        </div>
+
+        <aside class="planner-sidebar">
+          <div class="summary-card">
+            <h3>Trip Overview</h3>
+            <dl class="summary-metrics">
+              <div>
+                <dt>Planned Stops</dt>
+                <dd id="summaryStops">0</dd>
+              </div>
+              <div>
+                <dt>Provinces Visited</dt>
+                <dd id="summaryProvinces">0</dd>
+              </div>
+              <div>
+                <dt>Trip Length</dt>
+                <dd id="summaryDays">0 days</dd>
+              </div>
+              <div>
+                <dt>Estimated Total</dt>
+                <dd id="summaryBudget">NPR 0</dd>
+              </div>
+            </dl>
+            <p class="summary-note">
+              Estimate combines each stop's daily local cost × number of days allocated × travellers × style multiplier.
+            </p>
+          </div>
+
+          <div class="summary-card">
+            <div class="checklist-head">
+              <h3>Packing Checklist</h3>
+              <span id="packingProgress">0/0</span>
+            </div>
+            <ul class="packing-list" id="packingList"></ul>
+            <form class="packing-add-form" id="packingForm">
+              <input type="text" id="newPackingInput" placeholder="Add custom item..." />
+              <button class="btn btn-outline" type="submit">Add</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- PLACE DETAIL MODAL -->
+  <div class="modal-backdrop" id="placeModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>BatoKhoj</strong> — Built with HTML, CSS &amp; JavaScript for discovering Nepal.</p>
+      <p class="muted">Favourites and trip plans are stored locally in your browser via <code>localStorage</code>.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
